@@ -7,7 +7,7 @@
     "self-test": "node visual-diff.js --self-test"
   },
   "dependencies": {
-    "pixelmatch": "^7.0.0",
+    "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0"
   }
 }
