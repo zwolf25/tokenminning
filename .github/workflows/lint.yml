@@ -8,7 +8,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: python3 scripts/check-links.py
       - run: npm ci --prefix tools/doc-convert && node tools/doc-convert/convert.js --self-test
