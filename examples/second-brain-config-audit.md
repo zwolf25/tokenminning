@@ -26,7 +26,7 @@ This session applied that lens to Zac's own Second Brain setup (personal + share
 |----|---------|------------------|
 | **A** | CLAUDE.md files never audited for staleness/dead refs/contradictions | `wiki-cleanup` only migrated memory→wikis; never looked at CLAUDE.md itself |
 | **B** | 4-layer CLAUDE.md hierarchy mislabeled (3 layers instead of 4) | Home-workspace layer (`~/CLAUDE.md`) was undocumented |
-| **C** | Cross-file pointer drift (ZacAI CLAUDE.md pointed to wrong file for hierarchy rules) | Skill migration (2026-07-15) updated skills but not routing docs |
+| **C** | Cross-file pointer drift (Project CLAUDE.md pointed to wrong file for hierarchy rules) | Skill migration (2026-07-15) updated skills but not routing docs |
 | **D** | Memory classification incomplete — `feedback`/`user`/`reference` types had no destination | Only `project` type migrated to wikis; other 3 types accumulated forever |
 | **E** | CLAUDE.md sections duplicated skill auto-injected descriptions | Plugin migration (2026-07-15) gave skills rich descriptions; CLAUDE.md wasn't trimmed |
 | **F** | Web/Browser tool priority section (6.1 KB) duplicated in `ai-tools-and-workflows.md` wiki | Never consolidated after wiki created |
@@ -62,12 +62,12 @@ Added 4 checks to full-audit mode (shared skill → all 17 collaborators):
 
 | File | Cut | Verified Home |
 |------|-----|---------------|
-| ZacAI CLAUDE.md | Inline RTK block (~1 KB) | Global CLAUDE.md `@RTK.md` import |
-| ZacAI CLAUDE.md | Model routing section | `shared/opus-routing.md` (verbatim match) |
-| ZacAI CLAUDE.md | Working-folder hygiene | `working-folder-cleanup` skill description |
-| ZacAI CLAUDE.md | Reference materials listing | Subfolder routing table only |
-| ZacAI CLAUDE.md | SC Second Brain stub detail | `sc-second-brain-system.md` wiki |
-| ZacAI CLAUDE.md | 8 PM skill routing rows | Skills' auto-injected descriptions |
+| Project CLAUDE.md | Inline RTK block (~1 KB) | Global CLAUDE.md `@RTK.md` import |
+| Project CLAUDE.md | Model routing section | `shared/opus-routing.md` (verbatim match) |
+| Project CLAUDE.md | Working-folder hygiene | `working-folder-cleanup` skill description |
+| Project CLAUDE.md | Reference materials listing | Subfolder routing table only |
+| Project CLAUDE.md | Team Second Brain stub detail | `team-second-brain-system.md` wiki |
+| Project CLAUDE.md | 8 PM skill routing rows | Skills' auto-injected descriptions |
 | `~/CLAUDE.md` | Web/Browser priority (6.1 KB) | `ai-tools-and-workflows.md` wiki |
 | `~/CLAUDE.md` | PM routing table (1.8 KB) | Skills' auto-injected descriptions |
 | `~/CLAUDE.md` | LLM Council section | Skill's 962-char description |
@@ -75,7 +75,7 @@ Added 4 checks to full-audit mode (shared skill → all 17 collaborators):
 **Measured:**
 | File | Before | After | Reduction |
 |------|--------|-------|-----------|
-| ZacAI CLAUDE.md | ~26.5 KB | 19,923 B | ~25% |
+| Project CLAUDE.md | ~26.5 KB | 19,923 B | ~25% |
 | `~/CLAUDE.md` | ~22.1 KB | 14,482 B | ~35% |
 | **Combined** | **~48.6 KB** | **34,405 B** | **~29%** |
 
@@ -138,16 +138,16 @@ AFTER:
 
 **Personal:**
 - `~/CLAUDE.md` — hierarchy corrected, trimmed
-- `~/ZacAI/CLAUDE.md` — trimmed, memory policy added
+- `~/personal-vault/CLAUDE.md` — trimmed, memory policy added
 - `~/Second Brain Obsidian/wikis/ai-tools-and-workflows.md` — 4 new subsections
 - `~/Second Brain Obsidian/wikis/ai-empowerment-initiative.md` — 1 bullet enriched
-- `~/Second Brain Obsidian/wikis/sc-second-brain-system.md` — stub mechanism detail moved here
+- `~/Second Brain Obsidian/wikis/team-second-brain-system.md` — stub mechanism detail moved here
 - `~/.claude/projects/.../memory/MEMORY.md` — 0 bytes
 - `~/.claude/scheduled-tasks/monthly-wiki-cleanup/SKILL.md` — stale reference fixed
 
 **Shared (all 17 collaborators):**
 - `wiki-cleanup/SKILL.md` — memory classification, 4 CLAUDE.md checks, bloat check, version 1.0.40→1.0.47
-- `sc-wiki-cleanup/SKILL.md` — owner-tier config consistency phase
+- `team-wiki-cleanup/SKILL.md` — owner-tier config consistency phase
 - `CLAUDE-template.md` — memory policy corrected, lean checklist
 - 16 collaborator inbox notes — exact replacement text
 
@@ -182,7 +182,7 @@ Split trigger for wikis tightened the same way: a wiki is a split candidate only
 | File | Before | After | Change |
 |------|--------|-------|--------|
 | `~/CLAUDE.md` (home workspace) | 14,520 | 10,284 | -29% |
-| `ZacAI/CLAUDE.md` (vs. the 19,923 B figure above) | 19,923 | 15,484 | -22% |
+| `personal-vault/CLAUDE.md` (vs. the 19,923 B figure above) | 19,923 | 15,484 | -22% |
 | `CLAUDE-template.md` (what every new collaborator copies) | 26,733 | 20,729 | -22% |
 | `RTK.md` | 1,112 | 853 | -23% |
 

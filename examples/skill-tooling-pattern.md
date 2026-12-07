@@ -64,11 +64,11 @@
 |----------|--------|---------|
 | **Document Processing** | `doc-convert`, `doc-ingest`, `vtt-normalizer`, `markitdown` | Local, token-free binary ↔ markdown ↔ DOCX |
 | **Web Research** | `firecrawl*` (40+), `scrapling`, `webclaw`, `playwright-browser`, `playwright-test` | 7-level escalation ladder (see web-scraping-escalation.md) |
-| **Second Brain** | `wiki-builder`, `wiki-cleanup`, `log-it`, `sc-log-it`, `inbox-review`, `inbox-share`, `working-folder-cleanup`, `working-style-interview`, `submit-suggestion`, `sc-shared-folder` | Personal + shared knowledge base ops |
+| **Second Brain** | `wiki-builder`, `wiki-cleanup`, `log-it`, `team-log-it`, `inbox-review`, `inbox-share`, `working-folder-cleanup`, `working-style-interview`, `submit-suggestion`, `team-shared-folder` | Personal + shared knowledge base ops |
 | **Visualization** | `mekko-chart`, `pareto-chart`, `dataviz`, `web-artifacts-builder`, `frontend-design`, `ui-ux-pro-max` | Charts, diagrams, HTML artifacts |
-| **Product Management** | `write-spec`, `product-brainstorming`, `competitive-brief`, `roadmap-update`, `sprint-planning`, `stakeholder-update`, `synthesize-research`, `metrics-review`, `pm-prioritize`, `guesstimate`, `ost-builder`, `pre-mortem`, `steeple-analysis`, `experiment-design`, `launch-readiness`, `business-case`, `propose-solutions`, `sc-tshirt-size`, `sc-prd-doc`, `sc-roadmap-doc`, `sc-doc-skills:sc-innovation-questions` | PM frameworks, SC-specific docs |
-| **Market Research** | `sc-market-research:mr-*` (intake, sizing, fit, competitive, PMF, report, run, transaction, upsell, adjacent) | End-to-end MR pipeline |
-| **Competitive Intel** | `sc-competitor-research`, `sc-battlecard`, `sc-partner-profile` | Evidence-tagged research + dual council gate |
+| **Product Management** | `write-spec`, `product-brainstorming`, `competitive-brief`, `roadmap-update`, `sprint-planning`, `stakeholder-update`, `synthesize-research`, `metrics-review`, `pm-prioritize`, `guesstimate`, `ost-builder`, `pre-mortem`, `steeple-analysis`, `experiment-design`, `launch-readiness`, `business-case`, `propose-solutions`, `sc-tshirt-size`, `sc-prd-doc`, `sc-roadmap-doc`, `team-doc-skills:sc-innovation-questions` | PM frameworks, SC-specific docs |
+| **Market Research** | `team-market-research:mr-*` (intake, sizing, fit, competitive, PMF, report, run, transaction, upsell, adjacent) | End-to-end MR pipeline |
+| **Competitive Intel** | `team-competitor-research`, `team-battlecard`, `team-partner-profile` | Evidence-tagged research + dual council gate |
 | **Writing/Comms** | `linkedin`, `medium`, `leadership-comms`, `slack-celebration`, `weekly-news-roundup`, `the-humanizer` | Audience-facing content (auto-humanized) |
 | **Planning/Execution** | `gsd:*` (plan-phase, execute-phase, verify-work, code-review, debug, spec-phase, ui-phase, secure-phase, etc.), `deep-plan`, `ponytail`, `caveman` | Structured delivery, code philosophy |
 | **Document Gen** | `document-skills:docx`, `pdf`, `pptx`, `xlsx` | Professional docs (SC style guide) |
@@ -128,7 +128,7 @@ and timestamps, then save the normalized output as `<filename>.txt` in scratchpa
 Do not stop and do not silently switch to WebFetch.
 ```
 
-### Example: `sc-market-research:mr-run` orchestrates 5 study types
+### Example: `team-market-research:mr-run` orchestrates 5 study types
 
 ```markdown
 # mr-run orchestrates the correct stage sequence per study type:
@@ -170,15 +170,15 @@ Skills live in two repositories:
 
 | Repo | Scope | Update Mechanism |
 |------|-------|------------------|
-| `skills-repo/second-brain-skills` | Shared (team) | Plugin: `second-brain-skills@sc-pm-skills` — `claude plugin update` |
-| `skills-repo/pm-thinking-skills` | Shared (team) | Plugin: `pm-thinking-skills@sc-pm-skills` |
-| `skills-repo/sc-market-research` | Shared (team) | Plugin: `sc-pm-skills` (bundled) |
-| `skills-repo/sc-competitive-intel` | Shared (team) | Plugin: `sc-pm-skills` |
-| `skills-repo/sc-doc-skills` | Shared (team) | Plugin: `sc-pm-skills` |
-| `zacai-skills` | Personal (Zac) | Local only — `~/.claude/skills/` symlinks |
+| `skills-repo/second-brain-skills` | Shared (team) | Plugin: `second-brain-skills@team-pm-skills` — `claude plugin update` |
+| `skills-repo/pm-thinking-skills` | Shared (team) | Plugin: `pm-thinking-skills@team-pm-skills` |
+| `skills-repo/team-market-research` | Shared (team) | Plugin: `team-pm-skills` (bundled) |
+| `skills-repo/team-competitive-intel` | Shared (team) | Plugin: `team-pm-skills` |
+| `skills-repo/team-doc-skills` | Shared (team) | Plugin: `team-pm-skills` |
+| `personal-skills` | Personal | Local only — `~/.claude/skills/` symlinks |
 | `example-skills` | Experimental | Plugin: `example-skills` — enable to use |
 
-**Plugin versioning:** a plugin whose vault version runs ahead of the installed one (e.g. `second-brain-skills@sc-pm-skills` at `1.0.161` vs `1.0.158` on 2026-09-20) is flagged at session start → `claude plugin update` syncs.
+**Plugin versioning:** a plugin whose vault version runs ahead of the installed one (e.g. `second-brain-skills@team-pm-skills` at `1.0.161` vs `1.0.158` on 2026-09-20) is flagged at session start → `claude plugin update` syncs.
 
 **No "prompt drift."** Skills are code. They're reviewed, tested, versioned, and deployed like any other dependency.
 
@@ -245,8 +245,8 @@ Generates:
 
 ## Source Code
 
-- **Shared skills**: `/Users/zackwolf/Library/CloudStorage/OneDrive-Fortive/SVC-Product_Management - Second Brain/skills-repo/`
-- **Installed skills**: `~/.claude/skills/` (symlinks to shared + local zacai-skills + plugin skills)
+- **Shared skills**: `<shared-vault>/skills-repo/`
+- **Installed skills**: `~/.claude/skills/` (symlinks to shared + local personal-skills + plugin skills)
 - **Skill metadata**: `~/.claude/plugins/cache/<plugin>/<skill>/SKILL.md` (versioned per plugin)
 - **Plugin registry**: `~/.claude/plugins/plugin-registry.json`
 

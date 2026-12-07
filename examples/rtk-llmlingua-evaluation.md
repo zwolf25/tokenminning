@@ -29,7 +29,7 @@ Question: *Do any external repos improve this?*
 | Repo | Verdict | Reason |
 |------|---------|--------|
 | `microsoft/LLMLingua` | **Rejected** | Lossy prompt compression via local model (GPT2/phi-2); garbles code; wrong tool for CLI output |
-| `alexgreensh/token-optimizer` | **Skipped** | PolyForm Noncommercial license (blocks Fortive/SC commercial use); competing PreToolUse hook layer conflicts with RTK |
+| `alexgreensh/token-optimizer` | **Skipped** | PolyForm Noncommercial license (blocks commercial use); competing PreToolUse hook layer conflicts with RTK |
 | `drona23/claude-token-efficient` | **Skipped** | Prompt-only CLAUDE.md; redundant with caveman + ponytail already active |
 | `Graphify-Labs/graphify` | **No action** | Already wired as `gsd:graphify` skill, per-project gated |
 | `olivomarco/github-copilot-token-optimization` | **Skipped** | Copilot-specific; inspired unused-MCP-connector audit idea (not acted on) |

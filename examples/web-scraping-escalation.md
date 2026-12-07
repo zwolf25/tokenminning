@@ -142,7 +142,7 @@ Rules that follow:
 ### Pattern 1: Research a Topic (Most Common)
 ```bash
 # 1. Search + scrape top results in one call
-firecrawl search "ServiceChannel competitor pricing" --scrape --limit 5 -o .firecrawl/search.json
+firecrawl search "acme-corp competitor pricing" --scrape --limit 5 -o .firecrawl/search.json
 
 # 2. If need deeper: map a specific site for more URLs
 firecrawl map https://competitor.com --search "pricing" -o .firecrawl/map.json
