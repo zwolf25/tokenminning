@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.5](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.5) — README results tables now match the case-study boxes: figures never counted on real files are labeled illustrative. Previously: [v0.9.4](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.4)(https://github.com/zwolf25/tokenminning/releases/tag/v0.9.3); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.9.6](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.6) — two new case studies: a headless sizing job (one call, no tools, cheaper without the cheap-first step) and scheduled runs that stalled on a permission prompt. Previously: [v0.9.5](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.5); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -97,7 +97,7 @@ flowchart TD
 *Default: don't load unless justified.*
 
 > [!NOTE]
-> These principles emerged from production Second Brain workflows at ServiceChannel, not theoretical speculation.
+> These principles emerged from production Second Brain workflows at a product organization, not theoretical speculation.
 
 ---
 
@@ -179,6 +179,8 @@ One row each; the full problem, fix, result and caveats live in the linked file.
 | 13 | **Cost Attribution to Tasks** | 44% of spend had no task id | [Read](examples/cost-attribution-to-tasks.md) · [Try it](tools/cost-by-task) |
 | 14 | **Trimming Always-Loaded Context** | ~21% less resident context (32,157 → 25,365 B) | [Read](examples/claude-md-context-trim.md) · [Try it](tools/lint) |
 | 15 | **Incremental Wiki Refresh** | Hash gate + diff-first folding; 14 of 21 pages were noise | [Read](examples/incremental-wiki-refresh.md) |
+| 16 | **Headless Sizing Job** | $0.57 blended → $0.087 per record over 70 runs, 0 errors; cheap-first gate dropped | [Read](examples/headless-sizing-job.md) |
+| 17 | **Stalled Unattended Runs** | 33 scheduled sessions ended on a rejected prompt (~2.6M relative units); no saving claimed | [Read](examples/stalled-unattended-runs.md) |
 
 ---
 

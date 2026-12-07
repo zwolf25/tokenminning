@@ -7,7 +7,7 @@
 > - **Reproduce:** Run [`tools/lint/vault-lint.py`](../tools/lint) with `--self-test`, then against your own vault.
 
 ## The Problem
-Four wiki-maintenance skills (`wiki-builder`, `wiki-cleanup`, `sc-wiki-builder`, `sc-wiki-cleanup`) each re-read every wiki file to check 5 mechanical hygiene dimensions. On a 98-file personal vault + 97-wiki shared vault, this meant **~91 model `Read` calls per run**, re-ingested every turn — the single largest token sink in the Second Brain pipeline.
+Four wiki-maintenance skills (`wiki-builder`, `wiki-cleanup`, `team-wiki-builder`, `team-wiki-cleanup`) each re-read every wiki file to check 5 mechanical hygiene dimensions. On a 98-file personal vault + 97-wiki shared vault, this meant **~91 model `Read` calls per run**, re-ingested every turn — the single largest token sink in the Second Brain pipeline.
 
 ## The Solution
 A deterministic, dependency-free Python script (`vault-lint.py`) that:
@@ -16,7 +16,7 @@ A deterministic, dependency-free Python script (`vault-lint.py`) that:
 3. Skills now **only Read what vault-lint flags** — 90 → 13 findings (85.6% reduction)
 
 ## Key Implementation Details
-- **Two identical copies**: `skills-repo/scripts/vault-lint.py` (personal skills) + `zacai-skills/scripts/vault-lint.py` (shared SC skills)
+- **Two identical copies**: `skills-repo/scripts/vault-lint.py` (personal skills) + `personal-skills/scripts/vault-lint.py` (shared team skills)
 - **Fallback design**: single-file parse errors → flagged row, scan continues; whole-script failure → skill falls back to old manual check
 - **Bash carve-out**: Skills explicitly permit one scripted `Bash` pass to auto-fix batches of mechanical findings (e.g., 50 legacy `last-indexed` → `source-updated` renames in one command)
 
@@ -45,7 +45,7 @@ Applies to any pipeline where mechanical checks dominate token spend.
 
 The same four skills had two more fully-mechanical steps still done by the model: syncing local
 "pointer stub" files from a shared manifest (`wiki-builder` Step 7), and upserting rows into that
-manifest (`sc-wiki-builder` Step 5.6). Both are 100% deterministic once the underlying data
+manifest (`team-wiki-builder` Step 5.6). Both are 100% deterministic once the underlying data
 (`name`, `updated`, `description`) is known — the model was spending tokens reading a markdown
 table into context and hand-writing boilerplate file content, work with zero judgment in it.
 

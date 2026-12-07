@@ -16,6 +16,8 @@
 | **[CLAUDE.md Context Trim](claude-md-context-trim.md)** | Eliminate context debt continuously, Single source of truth, Thin routers | **~21%** less always-loaded context (32,157 → 25,365 bytes) | `claude-md-lint`, `claude-md-audit` skill |
 | **[Incremental Wiki Refresh](incremental-wiki-refresh.md)** | Design systems not prompts, Eliminate context debt continuously, Measure don't guess | **~121K** fresh tokens for a whole session vs ~565K for the earlier fold alone (single run, not like-for-like) | content hash gate, unified diff, `--mark-folded` |
 | **[Cost Attribution to Tasks](cost-attribution-to-tasks.md)** | Design systems not prompts, Eliminate context debt continuously | **44%** of spend had no task owner; per-task cost now reconciled to `ccusage` | transcripts, `/todos <id>` |
+| **[Headless Sizing Job](headless-sizing-job.md)** | Eliminate context debt continuously, Measure don't guess, Design systems not prompts | **~6x** lower cost per record (\$0.57 blended to \$0.087 over 70 production records, 0 errors); the cheap-first gate stopped paying | one no-tools call, output validation |
+| **[Stalled Unattended Runs](stalled-unattended-runs.md)** | Measure don't guess, Eliminate context debt continuously | **33** scheduled sessions (about 2.6M relative units, 49 min median wait) ended on a rejected permission prompt; no saving claimed, the schedules were removed | local transcripts, run snapshot |
 
 ---
 
@@ -42,7 +44,7 @@ Five of the tools referenced above are extracted and open-sourced in this repo �
 | **2. Knowledge** | Preserve decisions/constraints, not noise | `doc-ingest` 7-category schema, `wiki-builder` incremental merge |
 | **3. RAG** | Better retrieval beats larger retrieval | `firecrawl` search→scrape→map→crawl ladder, `firecrawl-cached` |
 | **4. Agents** | Context matches task | Each skill = one capability, loads on demand via thin router |
-| **5. Memory** | Remember decisions, discard temporary work | `log-it`/`sc-log-it` structured notes, `wiki-cleanup` audit |
+| **5. Memory** | Remember decisions, discard temporary work | `log-it`/`team-log-it` structured notes, `wiki-cleanup` audit |
 | **6. MCP/Tools** | Enable tools intentionally | Many skills, each with `allowed-tools` frontmatter gate |
 | **7. System vs Context** | Optimize surface, not size | Every skill returns stub (file path), never raw content |
 
@@ -136,6 +138,8 @@ tokenminning/
 │   ├── claude-md-context-trim.md          ← NEW: Trim always-loaded context
 │   ├── incremental-wiki-refresh.md        ← NEW: Hash gate and diff-first folding
 │   ├── cost-attribution-to-tasks.md       ← NEW: Cost joined to task ids
+│   ├── headless-sizing-job.md             ← NEW: One call, no tools, no cheap-first step
+│   ├── stalled-unattended-runs.md         ← NEW: Scheduled runs stuck on a permission prompt
 │   ├── derived-doc-staleness.md           ← NEW: Hash-based staleness detection
 │   ├── document-processing.md             ← NEW: Local document pipeline
 │   ├── web-scraping-escalation.md         ← NEW: 7-level web ladder

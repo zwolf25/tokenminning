@@ -65,15 +65,15 @@ Replace every full-body clone with a **stub file**:
 ```markdown
 ---
 type: wiki-clone-pointer
-source-file: sc-servicechannel-context.md
-source-path: /Users/team/Second Brain/wikis/servicechannel-context.md
+source-file: team-company-context.md
+source-path: /Users/team/Second Brain/wikis/company-context.md
 last-indexed: 2026-07-18T14:30:00Z
-topics: [servicechannel-strategy, ai-strategy, pm-skills-and-frameworks]
+topics: [company-strategy, ai-strategy, pm-skills-and-frameworks]
 ---
 
-# SC Second Brain (Shared Team System)
+# Shared Second Brain (Team System)
 
-The shared Second Brain vault's `servicechannel-context.md` covers SC's product strategy, roadmap themes, and platform evolution. Last verified: 2026-07-18.
+The shared Second Brain vault's `company-context.md` covers the company's product strategy, roadmap themes, and platform evolution. Last verified: 2026-07-18.
 
 Read the live content (the `source-path`) when relevant.
 ```
@@ -297,7 +297,7 @@ Promotion is the write-side of the same pattern, run as a periodic audit step ra
 2. **Contribute as raw input, not as a wiki.** The shared wiki is derived; only the owner's builder writes it. The contributor drops a scrubbed raw note (facts only, no personal paths or voice), so the builder's normal synthesis and its checks still apply.
 3. **Verify before trimming.** The local copy is trimmed only after the built shared wiki has been read against the local source. Trimming first turns a bad build into data loss.
 4. **Trim to a pointer, not to nothing.** Routing tables, other wikis and skills still reference the old name. A one-line pointer plus any local-only residue keeps every reference resolving. The single exception is a local file whose name collides with its own stub, which is deleted.
-5. **Re-stub and re-link.** The stub sync creates the `sc-<name>` stub; `topics:` linking runs as usual.
+5. **Re-stub and re-link.** The stub sync creates the `team-<name>` stub; `topics:` linking runs as usual.
 
 Measured on one run (12 local wikis, bytes on disk): about 300K to about 107K locally, roughly 64% less, with the removed content now held once in the shared vault. This is duplication and drift reduction, not a per-session token saving. Wikis load on demand, so the always-loaded surface did not change.
 
