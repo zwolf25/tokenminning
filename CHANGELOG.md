@@ -2,6 +2,12 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.9.8 — 2026-12-08
+
+- Added `fixtures/`, a set of fake transcripts and a demo CLAUDE.md stack, plus a one-command demo for [claude-md-lint](tools/lint), [context-threshold](tools/context-threshold) and [cost-by-task](tools/cost-by-task). You can now run them without your own data, and CI runs the demos. `skill-usage` and `retrieval-gaps` still have none.
+- README: a Quick Start that runs on the fake data in under a minute, and a Before/After section with an image ([SVG](resources/before-after.svg), plus a [1200x630 PNG](resources/before-after.png) for sharing). The numbers come from the demo files, not a real setup.
+- Replaced the remaining organization-specific wording in the examples with generic terms.
+
 ## v0.9.7 — 2026-12-08
 
 - Corrected [Stalled Unattended Runs](examples/stalled-unattended-runs.md): added the share of scheduled sessions that stalled (32 of 57 still on disk), replaced "no work done" with what was actually checked, and labelled the fail-fast advice as untested. Fixed the header line breaks.

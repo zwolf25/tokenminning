@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.7](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.7) — the stalled scheduled runs case study now shows the share that stalled (32 of 57 sessions still on disk). Previously: [v0.9.6](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.6); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8) — try the tools without your own data: fake fixtures, one-command demos and a Before/After in the README. Previously: [v0.9.7](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.7); [full changelog](CHANGELOG.md).
 
 ---
 
