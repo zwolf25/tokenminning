@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d"><title id="t">Same instructions, about 35% fewer tokens</title><desc id="d">A demo CLAUDE.md stack before and after claude-md-lint fixes: 154 tokens and a Needs work tier become 100 tokens and a Strong tier.</desc>
+<rect width="1200" height="630" rx="20" fill="#111318"/>
+<text x="600" y="78" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">Same instructions. ~35% fewer tokens.</text>
+<text x="600" y="116" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#9AA3B2">One demo run of claude-md-lint. Nothing useful removed: the lines were dead or repeated.</text>
+<rect x="60" y="150" width="520" height="340" rx="14" fill="#1A1D24" stroke="#F0716A" stroke-width="2"/>
+<text x="90" y="198" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F0716A">BEFORE</text>
+<g font-family="Menlo, Consolas, monospace" font-size="21" fill="#E6E9EF" style="white-space:pre">
+<text x="90" y="250">resident   618 chars</text>
+<text x="90" y="284">           ~154 tokens</text>
+<text x="90" y="334" fill="#F0716A">stale-import   @old-notes.md</text>
+<text x="90" y="366" fill="#F0716A">stale-path     ~/does-not-exist</text>
+<text x="90" y="398" fill="#F0716A">duplicate      4-line block</text>
+<text x="90" y="448">CLAUDE.md  Needs work (3 flags)</text>
+</g>
+<rect x="620" y="150" width="520" height="340" rx="14" fill="#1A1D24" stroke="#10C99A" stroke-width="2"/>
+<text x="650" y="198" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#10C99A">AFTER</text>
+<g font-family="Menlo, Consolas, monospace" font-size="21" fill="#E6E9EF" style="white-space:pre">
+<text x="650" y="250">resident   401 chars</text>
+<text x="650" y="284">           ~100 tokens</text>
+<text x="650" y="334" fill="#10C99A">stale-import   fixed</text>
+<text x="650" y="366" fill="#10C99A">stale-path     fixed</text>
+<text x="650" y="398" fill="#10C99A">duplicate      kept once</text>
+<text x="650" y="448">CLAUDE.md  Strong (0 flags)</text>
+</g>
+<text x="600" y="320" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#9AA3B2">→</text>
+<text x="600" y="548" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Better context, not less context.</text>
+<text x="600" y="590" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="22" fill="#9AA3B2">github.com/zwolf25/tokenminning</text>
+</svg>
