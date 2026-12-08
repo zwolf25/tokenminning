@@ -17,7 +17,7 @@ Living list of planned updates and improvements. Newest review first in the log 
 |----|-----|------|-------|--------|
 | B-005 | P2 | `loop-detect` ships with zero measured savings (0 loops in 13,753 calls) and keys state on `transcript_path`. Behavior in headless or subagent sessions is untested. | Test in a non-interactive run (`ask` has no prompt there). Decide: ship, or move it to examples as "not worth it" evidence. | todo |
 | B-006 | P2 | `loop-detect` requires `jq` but exits 0 silently without it. | Print one warning to stderr on first use. | todo |
-| B-007 | P2 | Tools only run on the author's private `~/.claude` data. A reader cannot try `cost-by-task`, `skill-usage`, `retrieval-gaps` or `context-threshold` without their own transcripts, and self-tests use synthetic inline data. | Add a small `fixtures/` set of fake transcripts and a one-line demo command per tool README. Also gives B-002 a public reproducible path. | todo |
+| B-007 | P2 | Tools only run on the author's private `~/.claude` data. A reader cannot try `cost-by-task`, `skill-usage`, `retrieval-gaps` or `context-threshold` without their own transcripts, and self-tests use synthetic inline data. | Add a small `fixtures/` set of fake transcripts and a one-line demo command per tool README. Also gives B-002 a public reproducible path. | doing: demos for lint, context-threshold, cost-by-task shipped; skill-usage and retrieval-gaps remain |
 | B-008 | P2 | `anydoc_to_md.py` (B-001) has an error path and self-test, but no real conversion has been run in CI. | Add one tiny PDF or DOCX fixture and a CI step that converts it. | todo |
 
 ### Tools and CI

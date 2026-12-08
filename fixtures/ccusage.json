@@ -1,0 +1,13 @@
+{
+ "daily": [
+  {
+   "date": "2026-01-01",
+   "modelBreakdowns": [
+    {
+     "modelName": "demo-model",
+     "cost": 48.0
+    }
+   ]
+  }
+ ]
+}
