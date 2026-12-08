@@ -34,6 +34,8 @@
 
 ## Before and After
 
+![Before and after: a demo CLAUDE.md stack goes from 154 to 100 tokens and from Needs work to Strong](resources/before-after.svg)
+
 One demo run of `claude-md-lint` on the fake stack in `fixtures/claude-md/`. Fixing the three flags (a dangling `@import`, a stale path, a duplicated 4-line block) cuts the resident context and moves both files to the top tier.
 
 | | Before | After |
