@@ -186,17 +186,17 @@ npx playwright test --headed  # verify
 ### Pattern 4: Competitive Intelligence (Production)
 ```bash
 # 1. Discover competitors
-firecrawl search "facility management software competitors 2024" --scrape --limit 10
+firecrawl search "project management software competitors 2024" --scrape --limit 10
 
 # 2. Deep extract each competitor (parallel)
 firecrawl scrape "https://competitor1.com" -o .firecrawl/c1.md &
 firecrawl scrape "https://competitor2.com" -o .firecrawl/c2.md &
 # ... wait for all
 
-# 3. Structured extraction for battlecards
+# 3. Structured extraction for competitor profiles
 firecrawl agent "https://competitor1.com" \
   --prompt "Extract pricing, features, target market, integrations" \
-  --schema battlecard.schema.json
+  --schema profile.schema.json
 
 # 4. Monitor key pages
 firecrawl monitor create --name "Competitor Watch" \

@@ -13,7 +13,7 @@ Reads `~/.claude/projects/*/*.jsonl` (override with `CLAUDE_PROJECTS_DIR`). A hi
 
 ## Read the output by hand
 
-The regex over-matches. In our run, every candidate hit from two passes was a false positive (a routing test, a deck-edit complaint, a question about Jira fields). Count only hits where the answer existed in your knowledge base and Claude did not surface it.
+The regex over-matches. In our run, every candidate hit from two passes was a false positive (a routing test, a deck-edit complaint, a question about ticket fields). Count only hits where the answer existed in your knowledge base and Claude did not surface it.
 
 ## Limits
 

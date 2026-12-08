@@ -64,9 +64,9 @@ Five of the tools referenced above are extracted and open-sourced in this repo �
 │  │ • VTT files  │    │ vtt-normalizer    │ • Structured notes   │  │
 │  │ • URLs       │    │ doc-ingest   │    │ • Wiki updates       │  │
 │  │ • Topics     │    │ firecrawl*   │    │ • Charts/Diagrams    │  │
-│  │ • Questions  │    │ scrapling    │    │ • Battlecards        │  │
+│  │ • Questions  │    │ scrapling    │    │ • Competitor profiles        │  │
 │  │              │    │ playwright   │    │ • Reports (MR)       │  │
-│  │              │    │ gsd:*        │    │ • PRDs/Roadmaps      │  │
+│  │              │    │ gsd:*        │    │ • Specs/Plans      │  │
 │  │              │    │ many skills  │    │ • Comms (LI/Med/Slack)│ │
 │  └──────────────┘    └──────────────┘    └──────────────────────┘  │
 │         │                   │                      │                │
@@ -93,7 +93,7 @@ Five of the tools referenced above are extracted and open-sourced in this repo �
 | **50-page PDF → Wiki** | ~80K tokens, manual | ~500 tokens, automated | **99.4% ↓** |
 | **2-hr VTT → Decisions** | ~45K tokens, error-prone | ~300 tokens, schema-enforced | **99.3% ↓** |
 | **Competitor research (10 sites)** | ~500K tokens, ad-hoc | ~5K tokens, ladder + cache | **99% ↓** |
-| **Market research report** | $50+, 11 agents, manual | $15-25, 2-3 agents, pipeline | **~70% cost ↓** |
+| **Research report** | $50+, 11 agents, manual | $15-25, 2-3 agents, pipeline | **~70% cost ↓** |
 | **Context debt (stale clones)** | 66% of files | 0% (fingerprint dedup) | **Eliminated** |
 
 ---
