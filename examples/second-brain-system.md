@@ -10,7 +10,7 @@
 
 ## The System
 
-**What**: A shared AI-powered knowledge infrastructure for a product management team of 8-12 people.
+**What**: A shared AI-powered knowledge infrastructure for a team of 8-12 people.
 
 **Original scale (July 2026)**:
 - 72 interlinked wikis (211K words total)
@@ -73,7 +73,7 @@ topics: [company-strategy, ai-strategy, pm-skills-and-frameworks]
 
 # Shared Second Brain (Team System)
 
-The shared Second Brain vault's `company-context.md` covers the company's product strategy, roadmap themes, and platform evolution. Last verified: 2026-07-18.
+The shared Second Brain vault's `company-context.md` covers the company strategy and platform evolution. Last verified: 2026-07-18.
 
 Read the live content (the `source-path`) when relevant.
 ```

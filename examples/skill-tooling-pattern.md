@@ -66,12 +66,10 @@
 | **Web Research** | `firecrawl*` (40+), `scrapling`, `webclaw`, `playwright-browser`, `playwright-test` | 7-level escalation ladder (see web-scraping-escalation.md) |
 | **Second Brain** | `wiki-builder`, `wiki-cleanup`, `log-it`, `team-log-it`, `inbox-review`, `inbox-share`, `working-folder-cleanup`, `working-style-interview`, `submit-suggestion`, `team-shared-folder` | Personal + shared knowledge base ops |
 | **Visualization** | `mekko-chart`, `pareto-chart`, `dataviz`, `web-artifacts-builder`, `frontend-design`, `ui-ux-pro-max` | Charts, diagrams, HTML artifacts |
-| **Product Management** | `write-spec`, `product-brainstorming`, `competitive-brief`, `roadmap-update`, `sprint-planning`, `stakeholder-update`, `synthesize-research`, `metrics-review`, `pm-prioritize`, `guesstimate`, `ost-builder`, `pre-mortem`, `steeple-analysis`, `experiment-design`, `launch-readiness`, `business-case`, `propose-solutions`, `sc-tshirt-size`, `sc-prd-doc`, `sc-roadmap-doc`, `team-doc-skills:sc-innovation-questions` | PM frameworks, SC-specific docs |
-| **Market Research** | `team-market-research:mr-*` (intake, sizing, fit, competitive, PMF, report, run, transaction, upsell, adjacent) | End-to-end MR pipeline |
-| **Competitive Intel** | `team-competitor-research`, `team-battlecard`, `team-partner-profile` | Evidence-tagged research + dual council gate |
+| **Product Management** | `write-spec`, `product-brainstorming`, `competitive-brief`, `roadmap-update`, `sprint-planning`, `stakeholder-update`, `synthesize-research`, `metrics-review`, `pm-prioritize`, `guesstimate`, `ost-builder`, `pre-mortem`, `steeple-analysis`, `experiment-design`, `launch-readiness`, `business-case`, `propose-solutions` | PM frameworks |
 | **Writing/Comms** | `linkedin`, `medium`, `leadership-comms`, `slack-celebration`, `weekly-news-roundup`, `the-humanizer` | Audience-facing content (auto-humanized) |
 | **Planning/Execution** | `gsd:*` (plan-phase, execute-phase, verify-work, code-review, debug, spec-phase, ui-phase, secure-phase, etc.), `deep-plan`, `ponytail`, `caveman` | Structured delivery, code philosophy |
-| **Document Gen** | `document-skills:docx`, `pdf`, `pptx`, `xlsx` | Professional docs (SC style guide) |
+| **Document Gen** | `document-skills:docx`, `pdf`, `pptx`, `xlsx` | Professional docs (company style guide) |
 | **Infra/Config** | `mcp-builder`, `skill-creator`, `update-config`, `keybindings-help`, `init`, `run`, `verify`, `fewer-permission-prompts`, `loop`, `schedule` | Tooling, automation, env config |
 | **Code Quality** | `code-review`, `security-review`, `simplify`, `playwright-test` | Review, test, verify |
 
@@ -88,7 +86,7 @@ The system doesn't "guess" which skill — the skill's **frontmatter `descriptio
 description: >
   Convert documents locally, without spending tokens — PDF/DOCX → Markdown,
   and Markdown → styled DOCX (auto-applying the shared Second Brain style
-  guide, or a named style preset like market-research). A local CloudConvert-
+  guide, or a named style preset). A local CloudConvert-
   style tool. Use when the user says "convert this to markdown", "pdf to md",
   "docx to markdown", "turn this markdown into a Word doc", "convert to docx",
   "md to docx", or gives a source file + wants it in the other format.
@@ -128,19 +126,6 @@ and timestamps, then save the normalized output as `<filename>.txt` in scratchpa
 Do not stop and do not silently switch to WebFetch.
 ```
 
-### Example: `team-market-research:mr-run` orchestrates 5 study types
-
-```markdown
-# mr-run orchestrates the correct stage sequence per study type:
-
-geo:      intake → sizing → demand → product-fit → competitive → pmf-gtm → report
-vertical: intake → sizing → demand → product-fit → competitive → pmf-gtm → report
-upsell:   intake → opportunity → competitive → pmf → report
-transaction: intake → economics → competitive → viability → report
-adjacent: intake → sizing → demand → adjacent-fit → adjacent-pmf → report
-```
-
-**Each stage is a separate skill** (`mr-intake`, `mr-market-sizing`, `mr-product-fit`, etc.) — composable, reusable, independently versioned.
 
 ---
 
@@ -172,9 +157,6 @@ Skills live in two repositories:
 |------|-------|------------------|
 | `skills-repo/second-brain-skills` | Shared (team) | Plugin: `second-brain-skills@team-pm-skills` — `claude plugin update` |
 | `skills-repo/pm-thinking-skills` | Shared (team) | Plugin: `pm-thinking-skills@team-pm-skills` |
-| `skills-repo/team-market-research` | Shared (team) | Plugin: `team-pm-skills` (bundled) |
-| `skills-repo/team-competitive-intel` | Shared (team) | Plugin: `team-pm-skills` |
-| `skills-repo/team-doc-skills` | Shared (team) | Plugin: `team-pm-skills` |
 | `personal-skills` | Personal | Local only — `~/.claude/skills/` symlinks |
 | `example-skills` | Experimental | Plugin: `example-skills` — enable to use |
 

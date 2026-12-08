@@ -26,7 +26,7 @@
 │  ─────────────────────────────────────                          │
 │  • AnyDoc (firecrawl-anydoc) via uv run — primary engine        │
 │  • markitdown fallback for scanned/image-heavy PDFs, HTML       │
-│  • MD → styled DOCX via Node convert.js (SC style guide)        │
+│  • MD → styled DOCX via Node convert.js (company style guide)        │
 │  • Token rule: NEVER read converted content into context        │
 └──────────────────────────┬──────────────────────────────────────┘
                            │ .md files on disk
@@ -104,9 +104,9 @@ uv run --with firecrawl-anydoc --no-project python3 \
 # Fallback for scanned PDFs, HTML, images
 markitdown "<source>" -o "<output>.md"
 
-# Markdown → Styled DOCX (SC brand guide auto-applied)
+# Markdown → Styled DOCX (company style guide auto-applied)
 node "<SECOND_BRAIN_ROOT>/doc-style/convert.js" \
-  "<source>.md" "<output>.docx" [--style market-research]
+  "<source>.md" "<output>.docx" [--style report]
 ```
 
 **Supported formats:** DOCX, XLSX, PPTX, RTF, ODT, ODS, ODP, EPUB, CSV, text-based PDF → Markdown. Markdown → DOCX with preset styles.
@@ -194,7 +194,7 @@ KEY FACTS:        [Fact]. [Source/context]
 | VTT transcript from Teams/Zoom → clean text | `vtt-normalizer` (auto-triggered on `.vtt` paths) |
 | Folder of meeting notes, interviews, research → wikis | `doc-ingest` |
 | Markdown → professional DOCX for sharing | `doc-convert` (MD→DOCX) |
-| Market research report draft → styled deliverable | `doc-convert --style market-research` |
+| Research report draft → styled deliverable | `doc-convert --style report` |
 
 ---
 

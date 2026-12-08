@@ -4,7 +4,7 @@
 **After:** ~$15-25/run, 2-3 subagents, recently-touched scope by default
 
 > **Method / Reproduce**
-> - **Data source:** One scheduled run on the shared SC vault (92 wikis; 12 changed by the builder run).
+> - **Data source:** One scheduled run on the shared team vault (92 wikis; 12 changed by the builder run).
 > - **Sample and date:** Single run; written 2026-08-01, exact dates not recorded.
 > - **Measured vs estimated:** The $50 → $15–25 figure and agent counts (11 → 2–3) are estimated from that one run's scope, not repeated runs. Fix A is a scope tradeoff (fewer files audited), not a pure efficiency gain.
 > - **Reproduce:** Not reproducible from public data. The pattern is the `recently-touched` scope seeded from the prior builder run's changed-file list.
@@ -13,10 +13,10 @@
 
 ## Context
 
-Two skills run back-to-back on the shared SC Product Management Second Brain vault:
+Two skills run back-to-back on the shared team knowledge vault:
 
 - **team-wiki-builder** — synthesizes raw notes into wikis (17 raw files → 12 wikis touched, 1 new)
-- **team-wiki-cleanup** — audits wikis for quality issues (full vault: 92 wikis + 24 market-research docs)
+- **team-wiki-cleanup** — audits wikis for quality issues (full vault: 92 wikis + 24 research docs)
 
 The cleanup skill defaulted to full-vault scope because no narrower scope existed. The builder run *produced* the exact 12-file list of what changed — the cleanup skill just didn't use it.
 

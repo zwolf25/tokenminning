@@ -48,7 +48,7 @@ Question: *Do any external repos improve this?*
 | Zero dependencies (single binary) | Requires pip + local model (GPT2/phi-2/BERT) |
 | Solves: "command output too verbose" | Solves: "RAG context too long for context window" |
 
-**Correct future use case:** SC AI product feature with long RAG contexts (agentic AI roadmap). Filed under `claude-api` skill's LLM-shaped-task trigger.
+**Correct future use case:** an AI product feature with long RAG contexts. Filed under `claude-api` skill's LLM-shaped-task trigger.
 
 ---
 

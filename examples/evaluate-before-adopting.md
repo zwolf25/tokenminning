@@ -28,7 +28,7 @@ The plan's own rule decided the outcome: fewer than 5 verified misses in 90 days
 - **Keep the heavy part off the manifest.** An earlier manifest extension (topics and path columns) was built and reverted: about 4.3K extra tokens per read with no consumers. Section-level detail stays on demand.
 
 ## Limits
-The script only sees misses that were said out loud. A silent miss, where Claude answered without the right file and nobody noticed, is invisible, so a zero here reads as "no voiced misses". Hand review mattered: every regex hit was a false positive (a routing test, a deck-edit complaint, a question about Jira fields).
+The script only sees misses that were said out loud. A silent miss, where Claude answered without the right file and nobody noticed, is invisible, so a zero here reads as "no voiced misses". Hand review mattered: every regex hit was a false positive (a routing test, a deck-edit complaint, a question about ticket fields).
 
 ## Reusable Pattern
 Trigger log, then a cheap measurement of the trigger, then a decision rule written before the data arrives. A tool earns its install only when the count clears the threshold. Record the no-go and the revisit condition so the question does not get re-litigated.
