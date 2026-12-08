@@ -2,6 +2,10 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.9.7 — 2026-12-08
+
+- Corrected [Stalled Unattended Runs](examples/stalled-unattended-runs.md): added the share of scheduled sessions that stalled (32 of 57 still on disk), replaced "no work done" with what was actually checked, and labelled the fail-fast advice as untested. Fixed the header line breaks.
+
 ## v0.9.6 — 2026-12-07
 
 - Added [Headless Sizing Job](examples/headless-sizing-job.md) as Case Study 16: an unattended ticket-sizing job rebuilt as one no-tools call with the method in the system prompt, outputs validated in code and the cheap first step dropped. Cost fell from about $0.57 (blended) to $0.087 per record over 70 production records with 0 errors. The case study includes the cheap-first re-test (it cost 22% more once the main call was simplified) and the quality tradeoff (fewer maintenance verdicts, 15 vs 18 matches), and says what was not measured.
