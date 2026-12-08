@@ -49,3 +49,11 @@ With no files it audits `~/.claude/CLAUDE.md`, `~/.claude/rules/*.md`, and each 
 **Not deterministic, so not here:** vague advice, procedures that belong in a skill, and contradictions between files. Because nothing overrides anything, every contradiction is a coin flip each session, but spotting one takes judgment; use the `claude-md-audit` skill (rubric in [Config Audit](../../examples/second-brain-config-audit.md)) for those.
 
 Paths containing spaces are matched by prefix (the lint cuts at the space), so a missing path is only flagged when no sibling starts with the same name. That fix came from running it on a real stack, where the first version flagged three false positives.
+
+## Try it in 10 seconds
+
+```bash
+python3 tools/lint/claude-md-lint.py fixtures/claude-md/CLAUDE.md fixtures/claude-md/style.md --format tsv
+```
+
+The demo stack is fake and has one dangling `@import`, one stale path and one duplicated block, so you see three flags and a "Needs work" tier.

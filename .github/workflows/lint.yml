@@ -22,4 +22,7 @@ jobs:
       - run: bash tools/loop-detect/loop-detect.sh --self-test
       - run: python3 tools/lint/vault-lint.py --self-test
       - run: python3 tools/lint/claude-md-lint.py --self-test
+      - run: python3 tools/lint/claude-md-lint.py fixtures/claude-md/CLAUDE.md fixtures/claude-md/style.md --format tsv
+      - run: python3 tools/context-threshold/context-threshold.py --dir fixtures/transcripts | grep -q "knee.*300k"
+      - run: python3 tools/cost-by-task/cost-by-task.py --dir fixtures/transcripts --ccusage fixtures/ccusage.json --tool-prefix mcp__tasks__
       - run: npm ci --prefix tools/visual-diff && node tools/visual-diff/visual-diff.js --self-test

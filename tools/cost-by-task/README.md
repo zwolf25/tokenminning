@@ -15,3 +15,11 @@ Prints spend and share for the top tasks, then attributed vs unattributed spend 
 - **Split:** a session touching several tasks divides its cost evenly across them.
 - **Check:** an assert fails if attributed + unattributed differs from ccusage by more than a cent. Pass `--ccusage` a saved `ccusage daily --json --breakdown` file to skip the live call.
 - Per-session dollars are approximate; only the per-model total is calibrated. Sessions that never call a task tool are unattributable by construction.
+
+## Try it without your own data
+
+```bash
+python3 tools/cost-by-task/cost-by-task.py --dir fixtures/transcripts --ccusage fixtures/ccusage.json --tool-prefix mcp__tasks__
+```
+
+The fixtures are fake. Expect `api2` at about 77% of the $48 total, `docs1` at about 15%, and one unattributed session.
