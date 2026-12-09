@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9) — corrects a wrong claim in the Honey/eso case study: the hook "bug" was a payload-shape mistake. Previously: [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10) — corrects the `honey-usage` cost claim in the Honey/eso case study (cause partly proven: 1-hour cache pricing). Previously: [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9), [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8); [full changelog](CHANGELOG.md).
 
 ---
 

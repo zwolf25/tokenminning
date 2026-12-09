@@ -7,7 +7,7 @@
 > **Method / Reproduce**
 > - **Data source:** Upstream repo `green-pt/honey-for-devs` read from source; a synthetic 200-row log array; the installed Claude Code build (2.1.236).
 > - **Sample and date:** Evaluated 2026-09; hook tested 2026-09-09, corrected and re-tested 2026-12-08.
-> - **Measured vs estimated:** Measured: the 92.1% compression on one synthetic array (13,696 → 1,082 bytes, byte-identical retrieve). Not measured on real traffic. The 47% cost-math gap in `honey-usage` was one comparison on identical token counts. Real-world ratio depends on how uniform your arrays are.
+> - **Measured vs estimated:** Measured: the 92.1% compression on one synthetic array (13,696 → 1,082 bytes, byte-identical retrieve). Not measured on real traffic. The `honey-usage` cost gap was one comparison against `ccusage` on the same history (re-measured 2026-12-08 on Honey v1.4.0, see Track 2). Real-world ratio depends on how uniform your arrays are.
 > - **Reproduce:** Install `eso`, pipe a uniform JSON array through `eso crush`, then `eso retrieve <hash>` and diff. Hook: [anthropics/claude-code#68951](https://github.com/anthropics/claude-code/issues/68951) (closed; for Bash, `updatedToolOutput` must be an object, see Track 4).
 
 ---
@@ -67,8 +67,15 @@ Two problems surfaced:
 
 1. **Redundant** — `ccusage`, an already-installed, actively-maintained tool, covers the same
    daily/weekly/monthly/session reporting with current-model pricing.
-2. **Less accurate** — honey-usage's cost math measured roughly **47% off** on identical token
-   counts, from stale pricing for newer models.
+2. **Costs differ from `ccusage`** — the first run (September) measured roughly 47% off on
+   identical token counts, which I attributed to stale pricing for newer models. That
+   attribution was a guess. Re-measured 2026-12-08 on Honey v1.4.0 over the same history since
+   2026-11-01: totals differ by 7.8% ($1,098 vs $1,018), and by model the gap runs from -74% to
+   +18%. One cause is proven: `honey-usage` prices cache writes at 1.25x input (the 5-minute
+   tier), but every cache-write token in this history is the 1-hour tier, billed at 2x. For
+   `claude-haiku-4-5` that explains the whole gap (14.47M tokens x $0.75/M = $10.85). The
+   remaining gaps look like rate differences between the tools, and I did not determine which
+   side is right.
 
 **Open question, not a resolved finding:** the same history also surfaced several non-Anthropic
 model rows inside Claude Code's own session logs (names resembling third-party open-weight
@@ -127,7 +134,7 @@ because it needs no hook setup. The reason changed: it is simpler, not a workaro
 |---|---|---|
 | **RTK (existing, unrelated to this evaluation)** | 92.2% lifetime | 19,576 commands, 176.0M of 190.9M+ tokens saved — the baseline this evaluation checked against |
 | **CCR, synthetic test** | 92.1% | 13,696 → 1,082 bytes, byte-identical retrieve |
-| **honey-usage** | 0% (rejected) | Redundant with `ccusage`, and ~47% less accurate |
+| **honey-usage** | 0% (rejected) | Redundant with `ccusage`; costs differ by 7.8% in total, partly from 1h cache-tier pricing |
 | **Windows-gap fix** | N/A (reversed) | Solved upstream by RTK's own native Windows build, not by this evaluation |
 
 ---
