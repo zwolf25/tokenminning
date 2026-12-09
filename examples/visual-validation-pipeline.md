@@ -166,7 +166,7 @@ See [tools/visual-diff](../tools/visual-diff) for the full CLI reference, flags,
 ## Related Examples
 
 - [`vault-lint-case-study.md`](vault-lint-case-study.md) — the same Deterministic Pre-filter principle applied to text/markdown findings instead of pixels
-- [`honey-eso-ccr-evaluation.md`](honey-eso-ccr-evaluation.md) — documents the same Claude Code hook limitation (`PostToolUse` output-rewriting silently no-ops, [#68951](https://github.com/anthropics/claude-code/issues/68951)) that shaped this technique's "pipe into the originating step, not a post-hoc hook" design
+- [`honey-eso-ccr-evaluation.md`](honey-eso-ccr-evaluation.md) — documents the hook question behind this technique's "pipe into the originating step, not a post-hoc hook" design (a Bash `PostToolUse` rewrite works only with the object form `{stdout, stderr, interrupted}`; [#68951](https://github.com/anthropics/claude-code/issues/68951) was a payload-shape mistake, corrected there)
 
 ---
 

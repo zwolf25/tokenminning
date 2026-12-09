@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8) — try the tools without your own data: fake fixtures, one-command demos and a Before/After in the README. Previously: [v0.9.7](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.7); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9) — corrects a wrong claim in the Honey/eso case study: the hook "bug" was a payload-shape mistake. Previously: [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8); [full changelog](CHANGELOG.md).
 
 ---
 

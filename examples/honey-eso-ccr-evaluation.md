@@ -2,13 +2,13 @@
 
 **Scope:** Evaluated `green-pt/honey-for-devs` (Honey) — a 4-piece token-saving skill — against an existing Claude Code setup (RTK proxy + caveman/ponytail modes)
 **Result:** Kept only CCR, vendored standalone as `eso`; rejected `honey-usage` (redundant/less accurate than `ccusage`); dropped a planned Windows shared-vault addendum
-**Unexpected discovery:** Two reversals in one investigation, plus a live-confirmed Claude Code bug that changed how the surviving piece gets used
+**Unexpected discovery:** Two reversals in one investigation, plus a hook "bug" that turned out to be our own payload-shape mistake (corrected 2026-12-08)
 
 > **Method / Reproduce**
 > - **Data source:** Upstream repo `green-pt/honey-for-devs` read from source; a synthetic 200-row log array; the installed Claude Code build (2.1.236).
-> - **Sample and date:** Evaluated 2026-09; bug reproduced 2026-09-09 and re-checked 2026-09-20.
+> - **Sample and date:** Evaluated 2026-09; hook tested 2026-09-09, corrected and re-tested 2026-12-08.
 > - **Measured vs estimated:** Measured: the 92.1% compression on one synthetic array (13,696 → 1,082 bytes, byte-identical retrieve). Not measured on real traffic. The 47% cost-math gap in `honey-usage` was one comparison on identical token counts. Real-world ratio depends on how uniform your arrays are.
-> - **Reproduce:** Install `eso`, pipe a uniform JSON array through `eso crush`, then `eso retrieve <hash>` and diff. Bug: [anthropics/claude-code#68951](https://github.com/anthropics/claude-code/issues/68951).
+> - **Reproduce:** Install `eso`, pipe a uniform JSON array through `eso crush`, then `eso retrieve <hash>` and diff. Hook: [anthropics/claude-code#68951](https://github.com/anthropics/claude-code/issues/68951) (closed; for Bash, `updatedToolOutput` must be an object, see Track 4).
 
 ---
 
@@ -101,19 +101,23 @@ dropped entirely.
 
 ---
 
-## Track 4 — a live bug, reproduced
+## Track 4 — a hook "bug" that was our own mistake
 
-Honey's own optional `PostToolUse` hook auto-compresses every Bash result. Before wiring it in:
-reproduced [`anthropics/claude-code#68951`](https://github.com/anthropics/claude-code/issues/68951)
-against the actual installed build (2.1.236, 2026-09-09) using the issue's own minimal repro —
-confirming the hook fires and reports success, but the model still receives the original,
-uncompressed output. This isn't a stale report from an older version; it reproduces on a current
-build. Re-checked 2026-09-20: the issue is still open (last updated 2026-09-07).
+Honey's own optional `PostToolUse` hook auto-compresses every Bash result. Before wiring it in,
+I tested a minimal hook against the installed build (2.1.236, 2026-09-09) and saw the hook fire
+and report success while the model still received the original, uncompressed output. That matched
+[`anthropics/claude-code#68951`](https://github.com/anthropics/claude-code/issues/68951), so I
+concluded it was a Claude Code bug and skipped the hook.
 
-**Resolution:** skipped the hook. Instead, made "pipe through `eso crush` yourself, as part of
-the same command, when output is likely to be a large uniform array" the default instruction —
-that sidesteps the bug entirely, since the crushed output *is* the tool result from the start,
-never a post-hoc rewrite.
+**Correction (2026-12-08):** it was not a bug. For the built-in Bash tool, `updatedToolOutput`
+must be an object, `{stdout, stderr, interrupted}`. A bare string is silently ignored, which is
+what my test and the issue's repro both sent. Re-tested on the same build (2.1.236): the string
+form is ignored and the object form replaces the output. The issue was later closed with that
+explanation, and Honey's own hook already emits the object form, so it was never affected.
+
+**Resolution:** the practical outcome stands. "Pipe through `eso crush` yourself, as part of the
+same command, when output is likely to be a large uniform array" is still the default instruction,
+because it needs no hook setup. The reason changed: it is simpler, not a workaround for a bug.
 
 ---
 
@@ -135,10 +139,10 @@ never a post-hoc rewrite.
 | **Retrieve, don't preload** | CCR keeps a sampled view and retrieves dropped rows only on demand, by hash |
 | **Compress, don't repeat** | CCR compresses tool output once at the source, matching RTK's own approach to a different surface |
 | **Structure, don't narrate** | A sentinel marker (`_ccr` + hash) replaces prose explanation of what was dropped |
-| **Design systems, not prompts** | The fix for the hook bug is a documented default-behavior instruction, not a one-off ask each time |
+| **Design systems, not prompts** | The in-command pipe is a documented default-behavior instruction, not a one-off ask each time |
 | **Optimize context, not complexity** | Rejected `honey-usage` and the Windows addendum once each was shown to duplicate something simpler that already existed |
 | **Eliminate context debt continuously** | Checking `rtk-ai/rtk`'s own releases before building a substitute closed a gap that would otherwise have shipped as unnecessary new tooling |
-| **Spend tokens where reasoning matters** | Live-reproducing the hook bug spent effort confirming a workaround was necessary, not skipped as "probably fine" |
+| **Spend tokens where reasoning matters** | Testing the hook spent effort, and re-testing it later caught our own wrong conclusion |
 
 ---
 
@@ -157,9 +161,10 @@ never a post-hoc rewrite.
    run against real history and compared to what was already installed. It lost on both
    uniqueness and accuracy.
 
-4. **Reproduce, don't cite** — the hook bug was confirmed against this machine's actual current
-   build, not accepted on the strength of the upstream issue report alone. A workaround built on
-   an unverified report is a workaround for a maybe-problem.
+4. **Reproduce, then check your own payload** — I reproduced a hook failure and blamed the tool,
+   but my test sent a string where the tool wanted an object. Reproducing proves something
+   happens; it does not prove why. Read the closed issue's comments before building a
+   workaround on "it's a bug".
 
 5. **A one-machine test can become team infrastructure in the same session** — CCR started as
    "test this standalone" and, once it held up, was vendored to the shared team setup with the
@@ -170,9 +175,9 @@ never a post-hoc rewrite.
 
 ## Files / Artifacts
 
-- **Raw notes:** dated investigation notes covering both reversals and the live bug repro
+- **Raw notes:** dated investigation notes covering both reversals and the hook test and its correction
 - **Config:** a short usage note added to the personal setup, documenting when to reach for CCR
   and why the auto-hook is deliberately not wired in
 - **Team rollout:** the same standalone tool and usage note mirrored into the shared team setup,
   with an onboarding step and an audit-check addition — the same distribution path RTK took
-- **Upstream:** [`anthropics/claude-code#68951`](https://github.com/anthropics/claude-code/issues/68951) (reproduced, not filed)
+- **Upstream:** [`anthropics/claude-code#68951`](https://github.com/anthropics/claude-code/issues/68951) (closed; the payload-shape explanation is in the thread)
