@@ -2,6 +2,10 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.9.10 — 2026-12-08
+
+- Corrected the `honey-usage` finding in the [Honey/eso CCR case study](examples/honey-eso-ccr-evaluation.md). The "47% off from stale pricing" claim was a guess. Re-measured on Honey v1.4.0: totals differ from `ccusage` by 7.8%, and one cause is proven (1-hour cache writes billed at 2x, priced at 1.25x). Other gaps are unexplained.
+
 ## v0.9.9 — 2026-12-08
 
 - Corrected the [Honey/eso CCR case study](examples/honey-eso-ccr-evaluation.md). It said a `PostToolUse` hook failed because of a Claude Code bug ([#68951](https://github.com/anthropics/claude-code/issues/68951)). The bug was our own payload: for Bash, `updatedToolOutput` must be the object `{stdout, stderr, interrupted}`, and a bare string is silently ignored. Re-tested on Claude Code 2.1.236: string ignored, object works. The recommendation to pipe through `eso crush` in the same command stands, now because it is simpler. Same correction in [visual-validation-pipeline](examples/visual-validation-pipeline.md) and the [visual-diff](tools/visual-diff) skill description.
