@@ -33,6 +33,26 @@ The script only sees misses that were said out loud. A silent miss, where Claude
 ## Reusable Pattern
 Trigger log, then a cheap measurement of the trigger, then a decision rule written before the data arrives. A tool earns its install only when the count clears the threshold. Record the no-go and the revisit condition so the question does not get re-litigated.
 
+## Second Trap: The Saving That Depends on Where You Stop Counting
+The same habit applies to your own savings claims. After a round of changes to a note-logging skill, per-run spend was compared before and after, using relative units from the transcripts (not dollars). The answer depended on where a run was said to end:
+
+| Measure | Before (5 runs) | After (24 runs) | Change |
+|---------|-----------------|-----------------|--------|
+| Upper bound (run plus any follow-up chat in the same session) | 843k | 96k | about -89% |
+| Strict (run ends at the next typed message) | 77k | 84k | about +9%, middle halves overlap |
+
+The upper bound reads as a large saving. The strict bound shows none. The likely cause is that the "before" runs were followed by long chat that the upper bound counted against the skill. That is an inference, not traced run by run. The same split appeared in other skills: all four scripted skills with enough runs on both sides failed the pass bar on the strict medians.
+
+A second, quieter trap sat underneath. Repeated request-blob records in the transcripts split single runs into several, which skewed the medians until the run-grouping code was fixed. Older output may carry the same error.
+
+**What to do:**
+- Write the pass bar before the data arrives (here: at least 5 runs per side, strict median down at least 20%, middle-half ranges not overlapping, no drop in quality or completion).
+- Report the strict and upper bounds side by side. Claim a saving only from the strict one.
+- Check that a run is one run before taking a median.
+- Keep the rows (IDs and numbers only) so a result can be rechecked later, not re-derived from memory.
+
+**Limit:** the "before" side has only 5 runs, so even the strict result is a rough read, not a measured effect.
+
 ## Related
 - [Context Debt](context-debt.md): cost of always-loaded context that does not pay back
 - [Wiki Lint](vault-lint-case-study.md): deterministic pre-filter pattern, same shape of answer
