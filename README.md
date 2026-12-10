@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10) — corrects the `honey-usage` cost claim in the Honey/eso case study (cause partly proven: 1-hour cache pricing). Previously: [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9), [v0.9.8](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.8); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.9.11](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.11) — a second case in Evaluate Before Adopting: one skill showed -89% or +9% per run depending on where you stop counting. Previously: [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10), [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -217,7 +217,7 @@ Practical applications of tokenminning to specific systems:
 | [Claude Code & `CLAUDE.md`](examples/claude-code.md) | Keep config focused; retrieve on demand |
 | [Context-Length Threshold](examples/context-length-threshold.md) · [Try it](tools/context-threshold) | Measure cost per turn vs context size; compact at the knee (~250k here) |
 | [Skill Usage](examples/skill-tooling-pattern.md#measuring-skill-usage) · [Try it](tools/skill-usage) | Log skill calls; find installed skills that load every session but are never used |
-| [Evaluate Before Adopting](examples/evaluate-before-adopting.md) · [Try it](tools/retrieval-gaps) | Count real retrieval misses in your transcripts before installing a search tool; ours was 0 in 3,306 messages |
+| [Evaluate Before Adopting](examples/evaluate-before-adopting.md) · [Try it](tools/retrieval-gaps) | Count real retrieval misses in your transcripts before installing a search tool; ours was 0 in 3,306 messages; also why a saving can read -89% or +9% by where you stop counting |
 | [Cost Attribution to Tasks](examples/cost-attribution-to-tasks.md) · [Try it](tools/cost-by-task) | Join transcript cost to task ids; 44% of spend was untracked |
 | [Context Debt](examples/context-debt.md) | Stale, duplicated, or always-loaded context that costs tokens without paying back |
 | [MCP / Tool Scoping](examples/mcp.md) | Load capabilities only when workflow needs them |

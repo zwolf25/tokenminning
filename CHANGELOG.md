@@ -2,6 +2,10 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.9.11 — 2026-12-10
+
+- Added a second case to [Evaluate Before Adopting](examples/evaluate-before-adopting.md): the same skill showed about -89% per run counting follow-up chat and about +9% counting only the run itself. Report both bounds, fix the pass bar before the data arrives, and check that one run is one run before taking a median.
+
 ## v0.9.10 — 2026-12-08
 
 - Corrected the `honey-usage` finding in the [Honey/eso CCR case study](examples/honey-eso-ccr-evaluation.md). The "47% off from stale pricing" claim was a guess. Re-measured on Honey v1.4.0: totals differ from `ccusage` by 7.8%, and one cause is proven (1-hour cache writes billed at 2x, priced at 1.25x). Other gaps are unexplained.
