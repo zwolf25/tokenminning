@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.9.11](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.11) — a second case in Evaluate Before Adopting: one skill showed -89% or +9% per run depending on where you stop counting. Previously: [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10), [v0.9.9](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.9); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.10.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.10.0) — new tool `aiwork`: a local task store Claude reads through MCP, so you can park unfinished work with only the context it needs and resume it later. Previously: [v0.9.11](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.11), [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -219,6 +219,7 @@ Practical applications of tokenminning to specific systems:
 | [Skill Usage](examples/skill-tooling-pattern.md#measuring-skill-usage) · [Try it](tools/skill-usage) | Log skill calls; find installed skills that load every session but are never used |
 | [Evaluate Before Adopting](examples/evaluate-before-adopting.md) · [Try it](tools/retrieval-gaps) | Count real retrieval misses in your transcripts before installing a search tool; ours was 0 in 3,306 messages; also why a saving can read -89% or +9% by where you stop counting |
 | [Cost Attribution to Tasks](examples/cost-attribution-to-tasks.md) · [Try it](tools/cost-by-task) | Join transcript cost to task ids; 44% of spend was untracked |
+| [Task Store for Claude](tools/aiwork) · [Try it](tools/aiwork) | Park unfinished work in a local task list over MCP; resume with only the context that matters |
 | [Context Debt](examples/context-debt.md) | Stale, duplicated, or always-loaded context that costs tokens without paying back |
 | [MCP / Tool Scoping](examples/mcp.md) | Load capabilities only when workflow needs them |
 | [Memory Systems](examples/memory.md) · [Try it](tools/memory-template) | Preserve decisions/constraints, not transcripts |
