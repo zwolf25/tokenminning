@@ -2,6 +2,13 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.10.0 — 2026-12-11
+
+- Added [`tools/aiwork`](tools/aiwork): a small local task store that Claude reads and writes through an MCP server (14 tools). Park unfinished work with just the context you need, attach notes and links, set a reminder, and resume later. It is the task-id source behind [Cost Attribution to Tasks](examples/cost-attribution-to-tasks.md). Standard library plus the `mcp` package, no LLM inside, no network.
+- Configuration is two environment variables: `AIWORK_DB` (database path) and `AIWORK_TZ` (reminder time zone, default `America/New_York`). The README documents the schema rules every writer of the database must follow.
+- Reminders are stored but not delivered. The README says so and shows where to plug in your own notifier.
+- CI now runs the aiwork self-checks (`test_store.py`, `test_remind_time.py`).
+
 ## v0.9.11 — 2026-12-10
 
 - Added a second case to [Evaluate Before Adopting](examples/evaluate-before-adopting.md): the same skill showed about -89% per run counting follow-up chat and about +9% counting only the run itself. Report both bounds, fix the pass bar before the data arrives, and check that one run is one run before taking a median.
