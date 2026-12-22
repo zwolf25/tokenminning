@@ -2,6 +2,12 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.11.0 — 2026-12-22
+
+- Added the case study [Scheduled Script Pull over Live MCP Reads](examples/scheduled-pull-over-mcp.md): repeated reads go to a scheduled pull, and writes and rare one-off reads stay on MCP. Standard ETL practice; the contribution is the agent-token measurement from real transcripts. Live reads had a roughly 3x heavier tail than a local archive. A change gate or a digest queue made reads about 4-8x smaller, and a quiet week costs nothing. One of four groups showed no gap and is reported as dropped.
+- Added [`tools/scheduled-pull`](tools/scheduled-pull): one standard-library script with three patterns (`archive` issues into a grep-able file, `gate` pages into a hash-and-diff queue, `digest` feeds into an empty-when-quiet queue). Runs on public data; the self-test is offline.
+- CI now runs the scheduled-pull self-test.
+
 ## v0.10.0 — 2026-12-11
 
 - Added [`tools/aiwork`](tools/aiwork): a small local task store that Claude reads and writes through an MCP server (14 tools). Park unfinished work with just the context you need, attach notes and links, set a reminder, and resume later. It is the task-id source behind [Cost Attribution to Tasks](examples/cost-attribution-to-tasks.md). Standard library plus the `mcp` package, no LLM inside, no network.

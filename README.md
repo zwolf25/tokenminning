@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.10.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.10.0) — new tool `aiwork`: a local task store Claude reads through MCP, so you can park unfinished work with only the context it needs and resume it later. Previously: [v0.9.11](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.11), [v0.9.10](https://github.com/zwolf25/tokenminning/releases/tag/v0.9.10); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.11.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.11.0) — a case study and a tool on moving repeated reads from live MCP calls to a scheduled script pull: archive-then-grep, a hash-and-diff change gate, and a digest queue that is empty when nothing is new. Previously: [v0.10.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.10.0); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -140,6 +140,7 @@ flowchart TD
 | **Zero-Token Content Processing** | Convert binary (PDF/DOCX/VTT) locally via subprocess; model only sees file path | [Doc Pipeline](examples/document-processing.md) · [Try it](tools/doc-convert) |
 | **Schema-Enforced Extraction** | Rigid output schema (7 categories) forces structured data; no prose summaries | [Doc Pipeline](examples/document-processing.md) |
 | **Failure-Mode Driven Escalation** | Each ladder level has documented failure mode → next level; no guessing | [Web Ladder](examples/web-scraping-escalation.md) |
+| **Scheduled Script Pull over Live MCP Reads** | Repeated reads go to a scheduled pull the agent greps or diffs; writes and rare one-off reads stay on MCP. Standard ETL practice; the contribution is the agent-token measurement | [Scheduled Pull](examples/scheduled-pull-over-mcp.md) · [Try it](tools/scheduled-pull) |
 | **Contract-Driven Tool Discipline** | Versioned SKILL.md contracts enforce token rules, routing, composition by design | [Skill System](examples/skill-tooling-pattern.md) |
 
 ---
@@ -205,6 +206,7 @@ One row each; the full problem, fix, result and caveats live in the linked file.
 | 15 | **Incremental Wiki Refresh** | Hash gate + diff-first folding; 14 of 21 pages were noise | [Read](examples/incremental-wiki-refresh.md) |
 | 16 | **Headless Sizing Job** | $0.57 blended → $0.087 per record over 70 runs, 0 errors; cheap-first gate dropped | [Read](examples/headless-sizing-job.md) |
 | 17 | **Stalled Unattended Runs** | 33 scheduled sessions ended on a rejected prompt (~2.6M relative units); no saving claimed | [Read](examples/stalled-unattended-runs.md) |
+| 18 | **Scheduled Script Pull over Live MCP Reads** | Live reads have a ~3x heavier tail; a change gate or digest queue cuts reads ~4-8x; one of four groups showed no gap | [Read](examples/scheduled-pull-over-mcp.md) · [Try it](tools/scheduled-pull) |
 
 ---
 

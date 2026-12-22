@@ -22,6 +22,7 @@ jobs:
       - run: python3 tools/aiwork/test_remind_time.py
       - run: bash tools/statusline/statusline.sh --self-test
       - run: python3 tools/derived-stale/derived-stale.py --self-test
+      - run: python3 tools/scheduled-pull/scheduled-pull.py --self-test
       - run: python3 tools/skill-usage/skill-usage.py --self-test
       - run: python3 tools/retrieval-gaps/retrieval-gaps.py --self-test
       - run: bash tools/loop-detect/loop-detect.sh --self-test
