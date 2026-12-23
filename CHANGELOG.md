@@ -4,7 +4,7 @@ One entry per release, newest first. Not a log of every commit — see git histo
 
 ## v0.12.0 — 2026-12-22
 
-- Added the case study [Count What Loads, Not What Is Installed](examples/count-what-loads.md): a skill inventory that walked the plugin cache reported 343 skills, 92.8K description characters, 31 scraping skills and 48 duplicate names. Counting only enabled plugins and the skills each marketplace entry declares gave 290, 65.0K, 6 (plus 1 synced entry) and 8 names actually listed twice (about 100 tokens in total). Three recommendations were retracted, and body splitting was re-rated from medium to under 1% because bodies load only on invocation.
+- Added the case study [Count What Loads, Not What Is Installed](examples/count-what-loads.md): a skill inventory that walked the plugin cache reported 343 skills, 92.8K description characters, 31 scraping skills and 48 duplicate names. Counting only enabled plugins and the skills each marketplace entry declares gave 290, 65.0K, 6 (plus 1 synced entry) and at least 8 names actually listed twice (28 flagged after the fix; an estimated 100 tokens in total). Three recommendations were retracted, and body splitting was re-rated from medium to under 1% because bodies load only on invocation.
 - The same case reports that the earlier savings rounds failed the pre-written pass bar or had too few runs, and that the largest spender's cost was mostly follow-up chat (about 10.7M strict against 45M upper bound), which a script cannot remove. No saving is claimed for the new helper scripts; the recheck is scheduled.
 
 ## v0.11.0 — 2026-12-22
