@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.11.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.11.0) — a case study and a tool on moving repeated reads from live MCP calls to a scheduled script pull: archive-then-grep, a hash-and-diff change gate, and a digest queue that is empty when nothing is new. Previously: [v0.10.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.10.0); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.12.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.0) — a case study on counting what a harness loads instead of what is installed: an inventory that read 343 skills and 92.8K description characters found 290 and 65.0K once only enabled plugins were counted, and three recommendations were retracted. Previously: [v0.11.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.11.0); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -207,6 +207,7 @@ One row each; the full problem, fix, result and caveats live in the linked file.
 | 16 | **Headless Sizing Job** | $0.57 blended → $0.087 per record over 70 runs, 0 errors; cheap-first gate dropped | [Read](examples/headless-sizing-job.md) |
 | 17 | **Stalled Unattended Runs** | 33 scheduled sessions ended on a rejected prompt (~2.6M relative units); no saving claimed | [Read](examples/stalled-unattended-runs.md) |
 | 18 | **Scheduled Script Pull over Live MCP Reads** | Live reads have a ~3x heavier tail; a change gate or digest queue cuts reads ~4-8x; one of four groups showed no gap | [Read](examples/scheduled-pull-over-mcp.md) · [Try it](tools/scheduled-pull) |
+| 19 | **Count What Loads, Not What Is Installed** | An inventory that counted installed copies read 343 skills and 92.8K description chars; counting only what loads gave 290 and 65.0K; 3 recommendations retracted | [Read](examples/count-what-loads.md) |
 
 ---
 
