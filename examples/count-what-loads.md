@@ -11,14 +11,14 @@ The inventory script walked the plugin cache and the sync folders on disk. A cac
 | Skills listed in every session | 343 | 290 |
 | Description characters per session | 92.8K | 65.0K |
 | Web-scraping skills resident | 31 | 6 local, plus 1 synced plugin entry |
-| Duplicate names | 48 flagged | 8 listed twice in a live session (a name-only entry, about 100 tokens in total); the harness de-duplicated the rest |
+| Duplicate names | 48 flagged | 28 flagged after counting only enabled plugins; at least 8 confirmed listed twice in a live session (a name-only entry, an estimated 100 tokens in total, not measured); the harness de-duplicated the rest |
 | "Disable the example-skills plugin" | recommended | already off |
 | Splitting large skill bodies | rated medium saving | under 1%: bodies load only when the skill is invoked |
 
 Three of the recommendations were retracted before anything was built on them. The fix was to make the inventory count only enabled plugins, limited to the skills each marketplace entry declares, and to confirm the duplicate-name finding against a real session's skill list instead of the disk.
 
 ## The Second Check: Does the Saving Show Up?
-Several mechanical helpers were built in the same review (a shortlist script that replaces reading a 50-100K character examples corpus with about 8K characters, a queue-folding script, and release helpers). Before claiming any saving, per-run spend for the affected skills was compared across the earlier change dates using the saved run rows and the pass bar written in advance. For every skill with enough runs, the bar failed or there were too few runs. One skill's median went up 37% between two dates; two others were flat.
+Several mechanical helpers were built in the same review (a shortlist script that replaces reading a 50-100K character examples corpus with about 8K characters, a queue-folding script, and release helpers). Before claiming any saving, per-run spend for the affected skills was compared across the earlier change dates using the saved run rows and the pass bar written in advance. For every skill with enough runs, the bar failed or there were too few runs. Medians moved both ways: one skill rose 42% at the first change date and another 37% at the second, one fell 23% at the second date, and others were flat. The middle halves overlapped every time, so none of it counts as a result.
 
 The strict and upper bounds also disagreed by a wide margin for the largest spender: about 10.7M relative units counting only the run, against about 45M counting follow-up chat in the same session. Most of that skill's cost was conversation after it finished, which no script removes. The practical lever is compacting the session, not editing the skill.
 
@@ -32,7 +32,7 @@ The shortlist script's 8K-versus-50-100K figure is a character count, not measur
 - **Retract out loud.** A recommendation that fails the check goes in the record as retracted, with the number that replaced it.
 
 ## Limits
-The plugin-exposure rule was read from this setup's marketplace files and settings; other harness versions may load differently. The 8-of-48 duplicate check used one session's skill list. The pass-bar failures are mostly "too few runs", not proof that nothing was saved.
+The plugin-exposure rule was read from this setup's marketplace files and settings; other harness versions may load differently. The duplicate check used one session's skill list, so "at least 8" is a floor. Some skills had too few runs to judge and the rest failed because their middle halves overlapped; neither is proof that nothing was saved.
 
 ## Related
 - [Evaluate Before Adopting](evaluate-before-adopting.md): bounds, pass bars written before the data
