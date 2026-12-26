@@ -29,6 +29,10 @@ Living list of planned updates and improvements. Newest review first in the log 
 | B-022 | P2 | Several pages name an employer and internal skills (README note, `skill-tooling-pattern`, `rtk-llmlingua-evaluation`, `web-scraping-escalation`). | Add a short "How to adapt" section per case study; confirm that every named item is cleared for public use. | todo |
 | B-024 | P2 | Only Claude Code is covered. CONTRIBUTING asks for Cursor, Codex, Continue patterns. | Add one non-Claude tool pattern, or narrow the stated scope. | todo |
 | B-037 | P3 | `count-what-loads` (v0.12.0) reports numbers from helper scripts, but readers have no "Try it" for it. | Check whether the scripts shipped; if not, add a small `tools/skill-inventory` with a fixture and self-test (minor release). | todo |
+| B-038 | P2 | README first screen was abstract ("Maximize intelligence per token"), had six badges (stars, commits/month, last commit, PRs welcome, Medium, license) and four overlapping case-study lists. | Done in v0.12.2: plain-language tagline, Before/After and Quick Start first, three badges, Tooling Measured Results table and five duplicate guide rows removed. | doing |
+| B-039 | P2 | No image of a tool actually running; every visual is a diagram or a card. | Add a terminal screenshot or short GIF of one tool (`context-threshold` or `claude-md-lint`) on the fixtures; keep it under 1 MB and regenerable by a script. | todo |
+| B-040 | P2 | GitHub repo description is abstract ("A context engineering philosophy…"). Repo settings change, not a file change. | Rewrite with concrete nouns (Claude Code, CLAUDE.md, transcripts, measured). Confirm with Zac before changing. | todo |
+| B-041 | P3 | Logo and Before/After SVG were never checked in light and dark GitHub themes. | Render both, then add `<picture>` variants only if one theme looks wrong. | todo |
 | B-025 | P3 | Link-checked but not spell/format-checked. Mixed styles in tables. | Add `markdownlint` with a small config. | todo |
 | B-026 | P3 | "Origin" says tokenminning was coined July 2026; no source. | Link the first public use. | todo |
 
@@ -76,6 +80,7 @@ Living list of planned updates and improvements. Newest review first in the log 
 
 | Date | Source | Items added |
 |------|--------|-------------|
+| 2026-12-25 | README and visual review against five comparable repos (see the v0.12.2 changelog). Popular repos in this niche have few or no badges and often no images; content specificity, not decoration, is the common trait. Added B-038 to B-041. | B-038, B-039, B-040, B-041 |
 | 2026-12-25 | Re-review at v0.12.0 against the repo (0 open issues, 0 open PRs, 12 releases since v0.9.2). Verified B-006, B-015, B-030 still true; closed B-017, B-029, B-032 as already done. Raised B-005, B-006, B-023, B-028, B-033 to P1; lowered B-030 to P3, B-014 note updated. Merged the three-way release-hygiene gap into B-031 and B-036. | B-035, B-036, B-037 |
 | 2026-11-12 | Re-review at v0.9.2 against GitHub (0 open issues, 0 open PRs, 36 stars, 5 forks, no topics, community health 57%). Shipped B-003, B-004, B-020, B-021, B-027 in v0.9.3. | B-007, B-008, B-017, B-018, B-027, B-028, B-029 |
 | 2026-11-02 | Full repo review at v0.9.0 (README, CONTRIBUTING, CHANGELOG, CI, all tools skimmed; `check-links.py` passes) | B-001 to B-033 |

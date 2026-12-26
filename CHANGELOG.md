@@ -2,6 +2,12 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.12.2 — 2026-12-25
+
+- README reorganized so the first screen says what the repo is and shows it running. The tagline is now a plain sentence, the Before/After and Quick Start come before "Why Tokenminning?", and the nav links Quick Start and [Counterexamples](examples/counterexamples.md).
+- Badges cut from six to three (CI status, latest release, license). The stars, commits per month, last commit, "PRs welcome" and Medium badges were removed; Medium stays linked in the nav.
+- Removed the "Tooling Measured Results" table, which restated illustrative figures already in case studies 6 to 8 with their Method / Reproduce boxes, and five Technique Guides rows that duplicated case studies. No case-study page changed.
+
 ## v0.12.1 — 2026-12-25
 
 - Added [Counterexamples: Where It Did Not Work](examples/counterexamples.md): the zero-saving and retracted results from this repo in one place (`loop-detect` found 0 loops in 13,753 calls, retrieval search had 0 voiced misses in 3,306 messages, LLMLingua rejected, one group with no baseline, the -89% vs +9% counting trap, and three corrected claims). It adds no new figures.
