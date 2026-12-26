@@ -9,6 +9,8 @@ python3 retrieval-gaps.py [DAYS]        # default 90
 python3 retrieval-gaps.py --self-test
 ```
 
+Try it on fake data: `CLAUDE_PROJECTS_DIR=../../fixtures/retrieval python3 retrieval-gaps.py 36500` finds 2 candidate hits (the large day count keeps the fixed demo dates in range). Output includes the first 200 characters of each matching message, so read it before sharing.
+
 Reads `~/.claude/projects/*/*.jsonl` (override with `CLAUDE_PROJECTS_DIR`). A hit is a real user message, not a tool result and not a scheduled-task or system message, that matches phrases like "check the ... wiki", "it's in the ... vault", "you missed", "didn't you check", "should have found". Each hit prints its date, project, the matched phrase, the first 200 characters, and the last four search or read tool calls before it.
 
 ## Read the output by hand

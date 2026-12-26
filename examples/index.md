@@ -19,6 +19,7 @@
 | **[Scheduled Script Pull over Live MCP Reads](scheduled-pull-over-mcp.md)** | Measure don't guess, Design systems not prompts, Retrieve don't preload | **~3x** heavier read tail live vs archive; **~4-8x** smaller reads via change gate or digest queue; no gap in one of four groups | `tools/scheduled-pull` |
 | **[Count What Loads, Not What Is Installed](count-what-loads.md)** | Measure don't guess, Retrieve don't preload | **343 → 290** skills, **92.8K → 65.0K** description chars once only loaded skills are counted; 3 recommendations retracted; no saving claimed for the new helper scripts | enabled-plugin inventory, run snapshot |
 | **[Headless Sizing Job](headless-sizing-job.md)** | Eliminate context debt continuously, Measure don't guess, Design systems not prompts | **~6x** lower cost per record (\$0.57 blended to \$0.087 over 70 production records, 0 errors); the cheap-first gate stopped paying | one no-tools call, output validation |
+| **[Counterexamples: Where It Did Not Work](counterexamples.md)** | Measure don't guess | No new figures; collects zero-saving results and corrected claims | `loop-detect`, `retrieval-gaps` |
 | **[Stalled Unattended Runs](stalled-unattended-runs.md)** | Measure don't guess, Eliminate context debt continuously | **33** scheduled sessions (about 2.6M relative units, 49 min median wait) ended on a rejected permission prompt; no saving claimed, the schedules were removed | local transcripts, run snapshot |
 
 ---
@@ -146,6 +147,7 @@ tokenminning/
 │   ├── cost-attribution-to-tasks.md       ← NEW: Cost joined to task ids
 │   ├── headless-sizing-job.md             ← NEW: One call, no tools, no cheap-first step
 │   ├── stalled-unattended-runs.md         ← NEW: Scheduled runs stuck on a permission prompt
+│   ├── counterexamples.md                 ← NEW: Zero-saving results and corrected claims
 │   ├── derived-doc-staleness.md           ← NEW: Hash-based staleness detection
 │   ├── document-processing.md             ← NEW: Local document pipeline
 │   ├── web-scraping-escalation.md         ← NEW: 7-level web ladder

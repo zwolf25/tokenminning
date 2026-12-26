@@ -20,6 +20,8 @@ It appends one JSONL line (`ts`, `skill`, `cwd`) per call to `$SKILL_USAGE_LOG` 
 
 ## 2. Report
 
+Try it on fake data first: `python3 skill-usage.py --log ../../fixtures/skill-usage.jsonl --skills-dir ../../fixtures/skills` lists `legacy-report` as never used.
+
 ```bash
 python3 skill-usage.py [--log FILE] [--skills-dir DIR ...] [--rare N]
 python3 skill-usage.py --self-test
