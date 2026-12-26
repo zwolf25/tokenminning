@@ -2,6 +2,13 @@
 
 One entry per release, newest first. Not a log of every commit — see git history for that.
 
+## v0.12.1 — 2026-12-25
+
+- Added [Counterexamples: Where It Did Not Work](examples/counterexamples.md): the zero-saving and retracted results from this repo in one place (`loop-detect` found 0 loops in 13,753 calls, retrieval search had 0 voiced misses in 3,306 messages, LLMLingua rejected, one group with no baseline, the -89% vs +9% counting trap, and three corrected claims). It adds no new figures.
+- Added a Privacy section to the README: which tools print aggregates, that `retrieval-gaps` prints excerpts of your messages, and which tools touch the network (`scheduled-pull`, and `anydoc_to_md.py` through `uv`).
+- Added fake fixtures and a one-line demo for [`skill-usage`](tools/skill-usage) and [`retrieval-gaps`](tools/retrieval-gaps), in the README Quick Start and in CI. Every tool that reads transcripts now runs without your own data.
+- `loop-detect` now prints one stderr line, once, when `jq` is missing, instead of doing nothing silently; the self-test covers it. Its README now says it is untested in headless and subagent sessions.
+
 ## v0.12.0 — 2026-12-22
 
 - Added the case study [Count What Loads, Not What Is Installed](examples/count-what-loads.md): a skill inventory that walked the plugin cache reported 343 skills, 92.8K description characters, 31 scraping skills and 48 duplicate names. Counting only enabled plugins and the skills each marketplace entry declares gave 290, 65.0K, 6 (plus 1 synced entry) and at least 8 names actually listed twice (28 flagged after the fix; an estimated 100 tokens in total). Three recommendations were retracted, and body splitting was re-rated from medium to under 1% because bodies load only on invocation.

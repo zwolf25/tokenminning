@@ -1,0 +1,6 @@
+{"type": "assistant", "timestamp": "2026-01-05T09:00:00Z", "message": {"content": [{"type": "tool_use", "name": "Grep", "input": {"pattern": "pricing tiers"}}]}}
+{"type": "user", "timestamp": "2026-01-05T09:01:00Z", "message": {"content": "it's in the pricing wiki, check the wiki before answering"}}
+{"type": "user", "timestamp": "2026-01-06T09:00:00Z", "message": {"content": "summarize the release notes"}}
+{"type": "assistant", "timestamp": "2026-01-07T09:00:00Z", "message": {"content": [{"type": "tool_use", "name": "Grep", "input": {"pattern": "onboarding"}}]}}
+{"type": "user", "timestamp": "2026-01-07T09:02:00Z", "message": {"content": "you missed the onboarding doc, we already documented this in the vault"}}
+{"type": "user", "timestamp": "2026-01-08T09:00:00Z", "message": {"content": [{"type": "tool_result", "content": "you missed it"}]}}

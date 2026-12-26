@@ -28,7 +28,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.12.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.0) — a case study on counting what a harness loads instead of what is installed: an inventory that read 343 skills and 92.8K description characters found 290 and 65.0K once only enabled plugins were counted, and three recommendations were retracted. Previously: [v0.11.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.11.0); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.12.1](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.1) — a [counterexamples page](examples/counterexamples.md) collecting the cases here that showed no saving or were retracted, a privacy note on what each tool reads and prints, demos for every tool that reads transcripts, and a `loop-detect` warning when `jq` is missing. Previously: [v0.12.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.0); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -85,6 +85,12 @@ python3 tools/context-threshold/context-threshold.py --dir fixtures/transcripts
 
 # Which task ate the spend?
 python3 tools/cost-by-task/cost-by-task.py --dir fixtures/transcripts --ccusage fixtures/ccusage.json --tool-prefix mcp__tasks__
+
+# Which installed skills never get called?
+python3 tools/skill-usage/skill-usage.py --log fixtures/skill-usage.jsonl --skills-dir fixtures/skills
+
+# Did you ever have to say "it's in the wiki"? (36500 = look back far enough for the fixed demo dates)
+CLAUDE_PROJECTS_DIR=fixtures/retrieval python3 tools/retrieval-gaps/retrieval-gaps.py 36500
 ```
 
 On your own setup, run `python3 tools/lint/claude-md-lint.py` with no arguments, apply one trim (delete a duplicate or an `@import` you never use), and run it again.
@@ -208,6 +214,7 @@ One row each; the full problem, fix, result and caveats live in the linked file.
 | 17 | **Stalled Unattended Runs** | 33 scheduled sessions ended on a rejected prompt (~2.6M relative units); no saving claimed | [Read](examples/stalled-unattended-runs.md) |
 | 18 | **Scheduled Script Pull over Live MCP Reads** | Live reads have a ~3x heavier tail; a change gate or digest queue cuts reads ~4-8x; one of four groups showed no gap | [Read](examples/scheduled-pull-over-mcp.md) · [Try it](tools/scheduled-pull) |
 | 19 | **Count What Loads, Not What Is Installed** | An inventory that counted installed copies read 343 skills and 92.8K description chars; counting only what loads gave 290 and 65.0K; 3 recommendations retracted | [Read](examples/count-what-loads.md) |
+| 20 | **Counterexamples: Where It Did Not Work** | Zero-saving results, a -89% vs +9% counting trap, and claims we corrected; no new figures | [Read](examples/counterexamples.md) |
 
 ---
 
@@ -296,6 +303,15 @@ flowchart LR
 | **[base (basemode)](https://github.com/ChristopherKahler/base)** | Rust CLI — tree-sitter code graph + Claude Code hooks injecting context at session-start/prompt/tool-use | Different mechanism — graph-derived injection via hooks instead of stub pointers; no published token deltas, unverified against tokenminning's own measured-savings bar |
 
 ---
+
+## Privacy
+
+The tools run on your machine and send nothing to a model. Two things to know before pointing them at your data:
+
+- `context-threshold`, `cost-by-task` and `skill-usage` read your transcripts or logs and print aggregates (sizes, costs, counts). `retrieval-gaps` prints the first 200 characters of each matching message of yours, so do not paste its output somewhere public without reading it.
+- `scheduled-pull` fetches the URLs you give it; `anydoc_to_md.py` runs through `uv`, which downloads its package; everything else makes no network calls (checked by searching the tool sources for network libraries, 2026-12-25). `aiwork` stores tasks, notes and links in a local SQLite file you choose with `AIWORK_DB`.
+
+The fixtures in [`fixtures/`](fixtures) are fake. Nothing in this repo comes from a real transcript.
 
 ## Contributing
 

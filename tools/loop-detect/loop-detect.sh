@@ -7,10 +7,14 @@
 # Self-test: loop-detect.sh --self-test
 # ponytail: no per-tool allowlist, add one if a specific tool proves noisy.
 
-command -v jq >/dev/null || exit 0
-
 THRESHOLD="${LOOP_DETECT_THRESHOLD:-3}"
 STATE_DIR="${LOOP_DETECT_STATE_DIR:-$HOME/.claude/hooks/.loop-state}"
+
+if ! command -v jq >/dev/null; then  # warn once on stderr, never block
+  mkdir -p "$STATE_DIR" 2>/dev/null
+  [ -e "$STATE_DIR/.no-jq-warned" ] || { echo "loop-detect: jq not found, hook is inactive. Install jq to enable it." >&2; : > "$STATE_DIR/.no-jq-warned"; }
+  exit 0
+fi
 
 hash() { if command -v md5sum >/dev/null; then md5sum | cut -d' ' -f1; elif command -v md5 >/dev/null; then md5 -q; else shasum | cut -d' ' -f1; fi; }
 
@@ -21,7 +25,10 @@ if [ "$1" = "--self-test" ]; then
   [ -n "$(call ls | head -c1)" ] && { echo "FAIL: 4th call should be silent"; exit 1; }
   echo "$out" | grep -q '"ask"' || { echo "FAIL: 3rd call should ask"; exit 1; }
   [ -z "$(call pwd)" ] || { echo "FAIL: different call should be silent"; exit 1; }
-  rm -rf "$LOOP_DETECT_STATE_DIR"; echo "PASS"; exit 0
+  nojq=$(mktemp -d)  # empty PATH hides jq; the hook must warn once, then stay quiet
+  [ -n "$(echo '{}' | PATH= LOOP_DETECT_STATE_DIR="$nojq" /bin/bash "$0" 2>&1 | grep jq)" ] || { echo "FAIL: missing jq should warn"; exit 1; }
+  [ -z "$(echo '{}' | PATH= LOOP_DETECT_STATE_DIR="$nojq" /bin/bash "$0" 2>&1)" ] || { echo "FAIL: warn only once"; exit 1; }
+  rm -rf "$LOOP_DETECT_STATE_DIR" "$nojq"; echo "PASS"; exit 0
 fi
 
 mkdir -p "$STATE_DIR" 2>/dev/null
