@@ -7,6 +7,6 @@
     "self-test": "node convert.js --self-test"
   },
   "dependencies": {
-    "docx": "^9.16.1"
+    "docx": "^9.22.0"
   }
 }
